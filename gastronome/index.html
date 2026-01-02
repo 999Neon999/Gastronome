@@ -291,308 +291,325 @@
             border-radius: 32px;
             border: 1px solid rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(40px) saturate(200%);
-const foods = [
-{
-"name": "Coffee",
-"classification": "Aromatic / Bitter",
-"temperature": "Hot (65-80\u00b0C) or Cold",
-"fatContent": "0.2% - 0.5%",
-"ph": "4.8 - 5.1",
-"composition": "Caffeine, Chlorogenic acid, Trigonelline, Kahweol, Cafestol.",
-"intensity": 85,
-"nutrients": { "Magnesium": "1%", "Potassium": "3%", "Riboflavin": "2%", "Niacin": "2%" },
-"sensory": { "sweet": 15, "bitter": 85, "sour": 40, "umami": 10, "aromatic": 95 },
-"receptors": "Adenosine receptors (A1, A2A), TRPV1 (thermal), TAS2Rs (bitter).",
-"pairings": ["Hazelnut", "Chocolate", "Cardamom", "Vanilla", "Caramel"],
-"alternatives": ["Chicory", "Barley Coffee", "Yerba Mate", "Matcha"],
-"moleculeId": "2519", "moleculeName": "Caffeine", "category": "bitter"
-},
-{
-"name": "Dark Chocolate",
-"classification": "Sweet / Bitter",
-"temperature": "Ambient (18-22\u00b0C)",
-"fatContent": "30% - 40%",
-"ph": "5.4 - 5.8",
-"composition": "Theobromine, Anandamide, Phenylethylamine, Flavanols.",
-"intensity": 75,
-"nutrients": { "Iron": "67%", "Magnesium": "58%", "Copper": "89%", "Manganese": "98%" },
-"sensory": { "sweet": 45, "bitter": 70, "sour": 10, "umami": 5, "aromatic": 80 },
-"receptors": "Adenosine receptors, Cannabinoid receptors (CB1/CB2 indirectly), TAS2Rs.",
-"pairings": ["Sea Salt", "Red Wine", "Orange", "Mint", "Chili"],
-"alternatives": ["Carob", "Milk Chocolate", "Cocoa Nibs"],
-"moleculeId": "5429", "moleculeName": "Theobromine", "category": "sweet"
-},
-{
-"name": "Tomato",
-"classification": "Umami / Sour",
-"temperature": "Ambient or Cooked",
-"fatContent": "0.2%",
-"ph": "4.3 - 4.9",
-"composition": "Lycopene, Glutamic acid, Vitamin C, Quercetin.",
-"intensity": 45,
-"nutrients": { "Vitamin C": "28%", "Vitamin K": "12%", "Potassium": "5%", "Folate": "4%" },
-"sensory": { "sweet": 30, "bitter": 5, "sour": 65, "umami": 80, "aromatic": 40 },
-"receptors": "T1R1/T1R3 (umami), OTOP1 (sour), TRPV1.",
-"pairings": ["Basil", "Mozzarella", "Olive Oil", "Garlic", "Balsamic"],
-"alternatives": ["Red Bell Pepper", "Tamarind", "Tomatillo"],
-"moleculeId": "5280435", "moleculeName": "Lycopene", "category": "umami"
-},
-{
-"name": "Lemon",
-"classification": "Sour",
-"temperature": "Cold / Ambient",
-"fatContent": "0.3%",
-"ph": "2.0 - 2.6",
-"composition": "Citric acid, Limonene, Vitamin C, Eriocitrin.",
-"intensity": 90,
-"nutrients": { "Vitamin C": "51%", "Potassium": "2%", "Vitamin B6": "1%", "Fiber": "4%" },
-"sensory": { "sweet": 10, "bitter": 15, "sour": 95, "umami": 0, "aromatic": 85 },
-"receptors": "OTOP1 (proton channels), TAS2Rs (peel), TRPM8 (cooling effect).",
-"pairings": ["Fish", "Honey", "Ginger", "Blueberry", "Thyme"],
-"alternatives": ["Lime", "Vinegar", "Citric Acid powder", "Yuzu"],
-"moleculeId": "311", "moleculeName": "Citric Acid", "category": "sour"
-},
-{
-"name": "Green Tea",
-"classification": "Bitter / Aromatic",
-"temperature": "Hot (70-80\u00b0C) or Cold",
-"fatContent": "0.1%",
-"ph": "7.0 - 8.0",
-"composition": "EGCG (Epigallocatechin gallate), L-Theanine, Caffeine.",
-"intensity": 60,
-"nutrients": { "Manganese": "15%", "Fluoride": "31%", "Catechins": "High", "L-Theanine": "High" },
-"sensory": { "sweet": 5, "bitter": 60, "sour": 10, "umami": 40, "aromatic": 75 },
-"receptors": "TAS2Rs, T1R1/T1R3 (L-Theanine umami), Adenosine.",
-"pairings": ["Honey", "Lemon", "Jasmine", "Ginger", "Rice"],
-"alternatives": ["White Tea", "Oolong", "Matcha", "Tulsi"],
-"moleculeId": "65064", "moleculeName": "EGCG", "category": "aromatic"
-},
-{
-"name": "Honey",
-"classification": "Sweet / Aromatic",
-"temperature": "Ambient",
-"fatContent": "0%",
-"ph": "3.2 - 4.5",
-"composition": "Fructose, Glucose, Gluconic Acid, Hydrogen Peroxide, Pollen.",
-"intensity": 80,
-"nutrients": { "Carbohydrates": "82g", "Sugars": "81g", "Antioxidants": "High", "Enzymes": "Varies" },
-"sensory": { "sweet": 95, "bitter": 5, "sour": 20, "umami": 0, "aromatic": 85 },
-"receptors": "T1R2/T1R3 (sweet), TRPV1 (if heated).",
-"pairings": ["Blue Cheese", "Lemon", "Walnuts", "Yogurt", "Tea"],
-"alternatives": ["Maple Syrup", "Agave Nectar", "Date Syrup"],
-"moleculeId": "5988", "moleculeName": "Fructose", "category": "sweet"
-},
-{
-"name": "Garlic",
-"classification": "Aromatic / Umami",
-"temperature": "Ambient / Cooked",
-"fatContent": "0.5%",
-"ph": "5.3 - 6.3",
-"composition": "Allicin, Diallyl disulfide, S-allyl cysteine, Selenium.",
-"intensity": 95,
-"nutrients": { "Manganese": "23%", "Vitamin B6": "17%", "Vitamin C": "15%", "Selenium": "6%" },
-"sensory": { "sweet": 10, "bitter": 20, "sour": 5, "umami": 70, "aromatic": 100 },
-"receptors": "TRPA1 (pungency), TRPV1, T1R1/T1R3.",
-"pairings": ["Olive Oil", "Thyme", "Butter", "Red Chili", "Lemon"],
-"alternatives": ["Shallots", "Leeks", "Asafoetida", "Chives"],
-"moleculeId": "65036", "moleculeName": "Allicin", "category": "aromatic"
-},
-{
-"name": "Kimchi",
-"classification": "Sour / Umami / Spicy",
-"temperature": "Cold (Fermented)",
-"fatContent": "0.5%",
-"ph": "3.9 - 4.5",
-"composition": "Lactic acid, Capsaicin, Mannitol, Glucosinolates.",
-"intensity": 88,
-"nutrients": { "Probiotics": "Very High", "Vitamin K": "40%", "Vitamin C": "18%", "Iron": "11%" },
-"sensory": { "sweet": 15, "bitter": 10, "sour": 80, "umami": 85, "aromatic": 70 },
-"receptors": "OTOP1 (sour), TRPV1 (heat), T1R1/T1R3 (umami).",
-"pairings": ["Pork Belly", "Rice", "Tofu", "Seaweed", "Grilled Cheese"],
-"alternatives": ["Sauerkraut", "Pickled Radish", "Kombucha (savory)"],
-"moleculeId": "1546651", "moleculeName": "Lactic Acid", "category": "sour"
-},
-{
-"name": "Sourdough Bread",
-"classification": "Sour / Umami",
-"temperature": "Warm or Ambient",
-"fatContent": "1.2%",
-"ph": "4.0 - 4.8",
-"composition": "Acetic acid, Ethanol, Cyclotenes, Pyrimidines.",
-"intensity": 55,
-"nutrients": { "Selenium": "22%", "Manganese": "16%", "Iron": "10%", "Folate": "8%" },
-"sensory": { "sweet": 20, "bitter": 10, "sour": 60, "umami": 40, "aromatic": 65 },
-"receptors": "OTOP1, T1R2/T1R3 (low level starch sugars).",
-"pairings": ["Salted Butter", "Avocado", "Poached Egg", "Olive Oil", "Soup"],
-"alternatives": ["Baguette", "Rye Bread", "Focaccia"],
-"moleculeId": "176", "moleculeName": "Acetic Acid", "category": "sour"
-},
-{
-"name": "Jalapeno",
-"classification": "Spicy / Aromatic",
-"temperature": "Ambient / Cooked",
-"fatContent": "0.37%",
-"ph": "4.7 - 5.4",
-"composition": "Capsaicin, Dihydrocapsaicin, Vitamin C, Vitamin A.",
-"intensity": 98,
-"nutrients": { "Vitamin C": "66%", "Vitamin B6": "9%", "Vitamin A": "4%", "Capsaicin": "High" },
-"sensory": { "sweet": 10, "bitter": 10, "sour": 5, "umami": 5, "aromatic": 90 },
-"receptors": "TRPV1 (Heat), TRPA1 (Pungency).",
-"pairings": ["Cilantro", "Lime", "Tomato", "Cheddar Cheese", "Tequila"],
-"alternatives": ["Serrano Pepper", "Habanero", "Red Chili Flakes"],
-"moleculeId": "1548943", "moleculeName": "Capsaicin", "category": "aromatic"
-},
-{
-"name": "Wasabi",
-"classification": "Pungent / Aromatic",
-"temperature": "Ambient",
-"fatContent": "0.6%",
-"ph": "5.5 - 6.5",
-"composition": "Allyl isothiocyanate, 6-methylthiohexyl isothiocyanate.",
-"intensity": 99,
-"nutrients": { "Vitamin C": "70%", "Manganese": "19%", "Magnesium": "17%", "Calcium": "13%" },
-"sensory": { "sweet": 5, "bitter": 20, "sour": 5, "umami": 10, "aromatic": 100 },
-"receptors": "TRPA1 (nasal pungency), TRPV1.",
-"pairings": ["Sushi", "Soy Sauce", "Ginger", "Steak", "Soba"],
-"alternatives": ["Horseradish", "Mustard", "Radish"],
-"moleculeId": "66308", "moleculeName": "Allyl isothiocyanate", "category": "aromatic"
-},
-{
-"name": "Blue Cheese",
-"classification": "Umami / Aromatic",
-"temperature": "Ambient / Cold",
-"fatContent": "28% - 35%",
-"ph": "4.8 - 6.0",
-"composition": "2-Heptanone, Methyl ketones, Penicillium roqueforti.",
-"intensity": 92,
-"nutrients": { "Calcium": "38%", "Phosphorus": "24%", "Vitamin B12": "20%", "Sodium": "50%" },
-"sensory": { "sweet": 5, "bitter": 15, "sour": 40, "umami": 95, "aromatic": 90 },
-"receptors": "TAS1R1/TAS1R3 (umami), Olfactory receptors (pungency).",
-"pairings": ["Honey", "Figs", "Walnuts", "Pear", "Steak"],
-"alternatives": ["Gorgonzola", "Roquefort", "Stillman"],
-"moleculeId": "8051", "moleculeName": "2-Heptanone", "category": "umami"
-},
-{
-"name": "Ginger",
-"classification": "Aromatic / Spicy",
-"temperature": "Warm or Ambient",
-"fatContent": "0.8%",
-"ph": "5.6 - 5.9",
-"composition": "Gingerol, Shogaol, Zingerone, Bisabolene.",
-"intensity": 85,
-"nutrients": { "Magnesium": "11%", "Potassium": "12%", "Vitamin B6": "8%", "Manganese": "11%" },
-"sensory": { "sweet": 20, "bitter": 10, "sour": 15, "umami": 5, "aromatic": 95 },
-"receptors": "TRPV1 (heat), TRPA1, Olfactory receptors.",
-"pairings": ["Lemon", "Honey", "Soy Sauce", "Chicken", "Cinnamon"],
-"alternatives": ["Galangal", "Turmeric", "Cardamom"],
-"moleculeId": "442430", "moleculeName": "Gingerol", "category": "aromatic"
-},
-{
-"name": "Cinnamon",
-"classification": "Sweet / Aromatic",
-"temperature": "Ambient",
-"fatContent": "1.2%",
-"ph": "5.0 - 6.0",
-"composition": "Cinnamaldehyde, Cinnamic acid, Eugenol.",
-"intensity": 70,
-"nutrients": { "Manganese": "17%", "Calcium": "8%", "Fiber": "4g", "Iron": "4%" },
-"sensory": { "sweet": 60, "bitter": 30, "sour": 5, "umami": 0, "aromatic": 100 },
-"receptors": "TRPA1 (sweet/burn), T1R2/T1R3 (sweetness enhancer).",
-"pairings": ["Apple", "Chocolate", "Coffee", "Ginger", "Oatmeal"],
-"alternatives": ["Nutmeg", "Allspice", "Cloves"],
-"moleculeId": "637511", "moleculeName": "Cinnamaldehyde", "category": "sweet"
-},
-{
-"name": "Upma",
-"classification": "Savory / Granular",
-"temperature": "Hot (60-70\u00b0C)",
-"fatContent": "4% - 6%",
-"ph": "6.0 - 6.5",
-"composition": "Semolina Starch, Mustard seeds, Curry leaves, Ginger, Vegetables.",
-"intensity": 45,
-"nutrients": { "Magnesium": "12%", "Iron": "8%", "B Vitamins": "Moderate", "Fiber": "5%" },
-"sensory": { "sweet": 5, "bitter": 10, "sour": 10, "umami": 60, "aromatic": 70 },
-"receptors": "T1R1/T1R3 (Umami), TRPV1 (Heat from ginger/chili).",
-"pairings": ["Coconut Chutney", "Pickle", "Sambar", "Banana"],
-"alternatives": ["Poha", "Couscous", "Khichdi"],
-"moleculeId": "439341", "moleculeName": "Starch", "category": "umami"
-},
-{
-"name": "Dosa",
-"classification": "Sour / Umami / Crispy",
-"temperature": "Hot (70-80\u00b0C)",
-"fatContent": "3% - 5%",
-"ph": "4.2 - 4.8",
-"composition": "Lactic acid, Rice starch, Black gram protein, Fermentation metabolites.",
-"intensity": 65,
-"nutrients": { "Probiotics": "High", "Vitamin B": "High", "Iron": "12%", "Calcium": "8%" },
-"sensory": { "sweet": 10, "bitter": 5, "sour": 75, "umami": 70, "aromatic": 60 },
-"receptors": "OTOP1 (Sour), T1R1/T1R3 (Umami), TAS1R2.",
-"pairings": ["Coconut Chutney", "Sambar", "Tomato Chutney", "Potato Masala"],
-"alternatives": ["Adai", "Uttapam", "Crepe"],
-"moleculeId": "107689", "moleculeName": "Lactic Acid", "category": "sour"
-},
-{
-"name": "Black Truffle",
-"classification": "Umami / Aromatic",
-"temperature": "Warm or Ambient",
-"fatContent": "0.7%",
-"ph": "6.0 - 6.5",
-"composition": "2,4-Dithiapentane, Dimethyl sulfide, Anisol.",
-"intensity": 90,
-"nutrients": { "Protein": "2g", "Fiber": "1g", "Iron": "5%", "Phosphorus": "4%" },
-"sensory": { "sweet": 5, "bitter": 20, "sour": 5, "umami": 100, "aromatic": 95 },
-"receptors": "V2R (Pheromone-like), TAS1R1/TAS1R3, Olfactory receptors.",
-"pairings": ["Pasta", "Eggs", "Potato", "Butter", "Risotto"],
-"alternatives": ["Shiitake", "Truffle Oil", "Porcini"],
-"moleculeId": "13568", "moleculeName": "2,4-Dithiapentane", "category": "umami"
-},
-{
-"name": "Idli",
-"classification": "Sour / Umami / Soft",
-"temperature": "Hot (Steam)",
-"fatContent": "0.3%",
-"ph": "4.5 - 5.0",
-"composition": "Maltotriose, Lactic acid, Rice/Dal fermented batter.",
-"intensity": 40,
-"nutrients": { "Probiotics": "High", "Protein": "2.4g", "Vitamin B": "Moderate", "Fiber": "4%" },
-"sensory": { "sweet": 5, "bitter": 0, "sour": 65, "umami": 60, "aromatic": 50 },
-"receptors": "OTOP1, T1R1/T1R3.",
-"pairings": ["Sambar", "Milagai Podi", "Coconut Chutney"],
-"alternatives": ["Dhokla", "Appam", "Rice Cake"],
-"moleculeId": "192826", "moleculeName": "Maltotriose", "category": "sour"
-},
-{
-"name": "Pineapple",
-"classification": "Sweet / Sour",
-"temperature": "Cold or Ambient",
-"fatContent": "0.1%",
-"ph": "3.2 - 4.0",
-"composition": "Bromelain, Ethyl butyrate, Methyl hexanoate.",
-"intensity": 75,
-"nutrients": { "Vitamin C": "79%", "Manganese": "46%", "Vitamin B6": "7%", "Copper": "6%" },
-"sensory": { "sweet": 85, "bitter": 5, "sour": 70, "umami": 5, "aromatic": 80 },
-"receptors": "T1R2/T1R3 (sweet), OTOP1 (sour), Protease receptors (Bromelain).",
-"pairings": ["Coconut", "Ham", "Soy Sauce", "Chicken", "Mint"],
-"alternatives": ["Mango", "Papaya", "Orange"],
-"moleculeId": "7762", "moleculeName": "Ethyl Butyrate", "category": "sweet"
-},
-{
-"name": "Chapati",
-"classification": "Aromatic / Wheaty",
-"temperature": "Hot (70-90\u00b0C)",
-"fatContent": "1% - 2%",
-"ph": "5.5 - 6.0",
-"composition": "Amylose, Gluten proteins, Maillard products.",
-"intensity": 50,
-"nutrients": { "Fiber": "12%", "Iron": "10%", "Magnesium": "15%", "Energy": "High" },
-"sensory": { "sweet": 25, "bitter": 5, "sour": 5, "umami": 30, "aromatic": 80 },
-"receptors": "T1R2/1R3 (Polysaccharides), TRPV1 (Thermal).",
-"pairings": ["Dal", "Paneer Tikka", "Mixed Veg", "Butter"],
-"alternatives": ["Roti", "Naan", "Phulka", "Tortilla"],
-"moleculeId": "53477771", "moleculeName": "Amylose", "category": "aromatic"
-}
-];                "receptors": "OTOP1 (proton channels), TAS2Rs (peel), TRPM8 (cooling effect).",
+            transition: transform 0.1s ease-out, border-color 0.4s ease, box-shadow 0.4s ease;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card>* {
+            transform: translateZ(20px);
+        }
+
+        .card:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .card h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h3::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-gradient);
+            border-radius: 3px;
+        }
+
+        .card p,
+        .card li {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            list-style: none;
+            margin-bottom: 0.5rem;
+        }
+
+        .molecule-viz {
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .molecule-viz img {
+            max-width: 90%;
+            max-height: 90%;
+            mix-blend-mode: lighten;
+        }
+
+        .meter-container {
+            margin-top: 1rem;
+        }
+
+        .meter-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .meter-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            background: var(--accent-gradient);
+            border-radius: 3px;
+            transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nutrient-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .nutrient-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 0.8rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .n-label {
+            display: block;
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+        }
+
+        .n-value {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 1100px) {
+
+            .details-grid,
+            .hero-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .food-header h1 {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .details-grid,
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .search-container {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dynamic-bg"></div>
+    <div id="app">
+        <header class="header">
+            <div class="logo">GASTRONOME</div>
+            <div class="header-actions">
+                <button id="surprise-btn" class="secondary-btn">Surprise Me</button>
+                <div class="search-container">
+                    <input type="text" id="food-search" placeholder="Search a food (e.g. Kimchi, Wasabi)..."
+                        autocomplete="off">
+                    <div id="suggestions" class="suggestions"></div>
+                </div>
+            </div>
+        </header>
+
+        <section id="empty-state" class="empty-state">
+            <h1>Discover Molecules</h1>
+            <p>Explore the biochemical and sensory architecture of our world's most complex ingredients.</p>
+        </section>
+
+        <main id="main-content" class="food-dashboard content-hidden">
+            <div class="food-header">
+                <h1 id="food-name">Coffee</h1>
+                <div id="food-classification" class="tag">Aromatic / Bitter</div>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-label">Molecular Temperature</div>
+                    <div id="val-temp" class="stat-value">Hot (65-80°C)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Fat Content</div>
+                    <div id="val-fat" class="stat-value">0.2% - 0.5%</div>
+                </div>
+                <div class="stat-card">
+                    <div id="val-ph-label" class="stat-label">pH Level</div>
+                    <div id="val-ph" class="stat-value">4.8 - 5.1</div>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="card">
+                    <h3>Chemical Composition</h3>
+                    <p id="val-composition">Caffeine, Chlorogenic acid, Trigonelline, Kahweol, Cafestol.</p>
+                </div>
+                <div class="card">
+                    <h3>Molecular Structure</h3>
+                    <div class="molecule-viz">
+                        <img id="molecule-img" src="" alt="Molecule Structure">
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Nutrient Profile</h3>
+                    <div id="val-nutrients" class="nutrient-grid"></div>
+                </div>
+                <div class="card">
+                    <h3>Flavor Intensity</h3>
+                    <div class="meter-container">
+                        <div class="meter-label">
+                            <span>Intensity Meter</span>
+                            <span id="val-intensity-text">85%</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div id="m-intensity" class="meter-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Sensory Profile</h3>
+                    <div class="meter-container">
+                        <div class="meter-label"><span>Aromatic</span></div>
+                        <div class="meter-bar">
+                            <div id="m-aromatic" class="meter-fill"></div>
+                        </div>
+                    </div>
+                    <div class="meter-container">
+                        <div class="meter-label"><span>Sweet</span></div>
+                        <div class="meter-bar">
+                            <div id="m-sweet" class="meter-fill"></div>
+                        </div>
+                    </div>
+                    <div class="meter-container">
+                        <div class="meter-label"><span>Bitter</span></div>
+                        <div class="meter-bar">
+                            <div id="m-bitter" class="meter-fill"></div>
+                        </div>
+                    </div>
+                    <div class="meter-container">
+                        <div class="meter-label"><span>Sour</span></div>
+                        <div class="meter-bar">
+                            <div id="m-sour" class="meter-fill"></div>
+                        </div>
+                    </div>
+                    <div class="meter-container">
+                        <div class="meter-label"><span>Umami</span></div>
+                        <div class="meter-bar">
+                            <div id="m-umami" class="meter-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Receptor Activation</h3>
+                    <p id="val-receptors">Adenosine receptors (A1, A2A), TRPV1 (thermal), TAS2Rs (bitter).</p>
+                </div>
+                <div class="card">
+                    <h3>Molecular Pairings</h3>
+                    <ul id="val-pairings"></ul>
+                </div>
+                <div class="card">
+                    <h3>Scientific Alternates</h3>
+                    <ul id="val-alternatives"></ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const foods = [
+            {
+                "name": "Coffee",
+                "classification": "Aromatic / Bitter",
+                "temperature": "Hot (65-80°C) or Cold",
+                "fatContent": "0.2% - 0.5%",
+                "ph": "4.8 - 5.1",
+                "composition": "Caffeine, Chlorogenic acid, Trigonelline, Kahweol, Cafestol.",
+                "intensity": 85,
+                "nutrients": { "Magnesium": "1%", "Potassium": "3%", "Riboflavin": "2%", "Niacin": "2%" },
+                "sensory": { "sweet": 15, "bitter": 85, "sour": 40, "umami": 10, "aromatic": 95 },
+                "receptors": "Adenosine receptors (A1, A2A), TRPV1 (thermal), TAS2Rs (bitter).",
+                "pairings": ["Hazelnut", "Chocolate", "Cardamom", "Vanilla", "Caramel"],
+                "alternatives": ["Chicory", "Barley Coffee", "Yerba Mate", "Matcha"],
+                "moleculeId": "2519", "moleculeName": "Caffeine", "category": "bitter"
+            },
+            {
+                "name": "Dark Chocolate",
+                "classification": "Sweet / Bitter",
+                "temperature": "Ambient (18-22°C)",
+                "fatContent": "30% - 40%",
+                "ph": "5.4 - 5.8",
+                "composition": "Theobromine, Anandamide, Phenylethylamine, Flavanols.",
+                "intensity": 75,
+                "nutrients": { "Iron": "67%", "Magnesium": "58%", "Copper": "89%", "Manganese": "98%" },
+                "sensory": { "sweet": 45, "bitter": 70, "sour": 10, "umami": 5, "aromatic": 80 },
+                "receptors": "Adenosine receptors, Cannabinoid receptors (CB1/CB2 indirectly), TAS2Rs.",
+                "pairings": ["Sea Salt", "Red Wine", "Orange", "Mint", "Chili"],
+                "alternatives": ["Carob", "Milk Chocolate", "Cocoa Nibs"],
+                "moleculeId": "5429", "moleculeName": "Theobromine", "category": "sweet"
+            },
+            {
+                "name": "Tomato",
+                "classification": "Umami / Sour",
+                "temperature": "Ambient or Cooked",
+                "fatContent": "0.2%",
+                "ph": "4.3 - 4.9",
+                "composition": "Lycopene, Glutamic acid, Vitamin C, Quercetin.",
+                "intensity": 45,
+                "nutrients": { "Vitamin C": "28%", "Vitamin K": "12%", "Potassium": "5%", "Folate": "4%" },
+                "sensory": { "sweet": 30, "bitter": 5, "sour": 65, "umami": 80, "aromatic": 40 },
+                "receptors": "T1R1/T1R3 (umami), OTOP1 (sour), TRPV1.",
+                "pairings": ["Basil", "Mozzarella", "Olive Oil", "Garlic", "Balsamic"],
+                "alternatives": ["Red Bell Pepper", "Tamarind", "Tomatillo"],
+                "moleculeId": "5280435", "moleculeName": "Lycopene", "category": "umami"
+            },
+            {
+                "name": "Lemon",
+                "classification": "Sour",
+                "temperature": "Cold / Ambient",
+                "fatContent": "0.3%",
+                "ph": "2.0 - 2.6",
+                "composition": "Citric acid, Limonene, Vitamin C, Eriocitrin.",
+                "intensity": 90,
+                "nutrients": { "Vitamin C": "51%", "Potassium": "2%", "Vitamin B6": "1%", "Fiber": "4%" },
+                "sensory": { "sweet": 10, "bitter": 15, "sour": 95, "umami": 0, "aromatic": 85 },
+                "receptors": "OTOP1 (proton channels), TAS2Rs (peel), TRPM8 (cooling effect).",
                 "pairings": ["Fish", "Honey", "Ginger", "Blueberry", "Thyme"],
                 "alternatives": ["Lime", "Vinegar", "Citric Acid powder", "Yuzu"],
                 "moleculeId": "311", "moleculeName": "Citric Acid", "category": "sour"
@@ -748,34 +765,34 @@ const foods = [
                 "moleculeId": "637511", "moleculeName": "Cinnamaldehyde", "category": "sweet"
             },
             {
-                "name": "Upma",
-                "classification": "Savory / Granular",
-                "temperature": "Hot (60-70°C)",
-                "fatContent": "4% - 6%",
-                "ph": "6.0 - 6.5",
-                "composition": "Semolina Starch, Mustard seeds, Curry leaves, Ginger, Vegetables.",
-                "intensity": 45,
-                "nutrients": { "Magnesium": "12%", "Iron": "8%", "B Vitamins": "Moderate", "Fiber": "5%" },
-                "sensory": { "sweet": 5, "bitter": 10, "sour": 10, "umami": 60, "aromatic": 70 },
-                "receptors": "T1R1/T1R3 (Umami), TRPV1 (Heat from ginger/chili).",
-                "pairings": ["Coconut Chutney", "Pickle", "Sambar", "Banana"],
-                "alternatives": ["Poha", "Couscous", "Khichdi"],
-                "moleculeId": "439341", "moleculeName": "Starch", "category": "umami"
+                "name": "Peppermint",
+                "classification": "Aromatic / Cooling",
+                "temperature": "Cold or Hot",
+                "fatContent": "0.1%",
+                "ph": "6.0 - 7.0",
+                "composition": "Menthol, Menthone, Limonene, Menthofuran.",
+                "intensity": 82,
+                "nutrients": { "Vitamin A": "8%", "Vitamin C": "2%", "Iron": "4%", "Manganese": "2%" },
+                "sensory": { "sweet": 10, "bitter": 10, "sour": 5, "umami": 0, "aromatic": 95 },
+                "receptors": "TRPM8 (cold receptor activation), TRPA1.",
+                "pairings": ["Chocolate", "Lemon", "Tea", "Lamb", "Cucumber"],
+                "alternatives": ["Spearmint", "Wintergreen", "Basil"],
+                "moleculeId": "165675", "moleculeName": "L-Menthol", "category": "aromatic"
             },
             {
-                "name": "Dosa",
-                "classification": "Sour / Umami / Crispy",
-                "temperature": "Hot (70-80°C)",
-                "fatContent": "3% - 5%",
-                "ph": "4.2 - 4.8",
-                "composition": "Lactic acid, Rice starch, Black gram protein, Fermentation metabolites.",
+                "name": "Red Wine",
+                "classification": "Bitter / Aromatic",
+                "temperature": "Ambient (15-18°C)",
+                "fatContent": "0%",
+                "ph": "3.3 - 3.7",
+                "composition": "Resveratrol, Tannins, Tartaric acid, Ethanol.",
                 "intensity": 65,
-                "nutrients": { "Probiotics": "High", "Vitamin B": "High", "Iron": "12%", "Calcium": "8%" },
-                "sensory": { "sweet": 10, "bitter": 5, "sour": 75, "umami": 70, "aromatic": 60 },
-                "receptors": "OTOP1 (Sour), T1R1/T1R3 (Umami), TAS1R2.",
-                "pairings": ["Coconut Chutney", "Sambar", "Tomato Chutney", "Potato Masala"],
-                "alternatives": ["Adai", "Uttapam", "Crepe"],
-                "moleculeId": "107689", "moleculeName": "Lactic Acid", "category": "sour"
+                "nutrients": { "Iron": "4%", "Magnesium": "3%", "Potassium": "4%", "Manganese": "6%" },
+                "sensory": { "sweet": 10, "bitter": 60, "sour": 55, "umami": 10, "aromatic": 85 },
+                "receptors": "TAS2Rs (bitter tannins), T1R3 (low sweetness).",
+                "pairings": ["Steak", "Mushrooms", "Dark Chocolate", "Duck", "Cheese"],
+                "alternatives": ["Grape Juice", "Pomegranate Juice", "Beer"],
+                "moleculeId": "445154", "moleculeName": "Resveratrol", "category": "bitter"
             },
             {
                 "name": "Black Truffle",
@@ -793,19 +810,19 @@ const foods = [
                 "moleculeId": "13568", "moleculeName": "2,4-Dithiapentane", "category": "umami"
             },
             {
-                "name": "Idli",
-                "classification": "Sour / Umami / Soft",
-                "temperature": "Hot (Steam)",
-                "fatContent": "0.3%",
-                "ph": "4.5 - 5.0",
-                "composition": "Maltotriose, Lactic acid, Rice/Dal fermented batter.",
-                "intensity": 40,
-                "nutrients": { "Probiotics": "High", "Protein": "2.4g", "Vitamin B": "Moderate", "Fiber": "4%" },
-                "sensory": { "sweet": 5, "bitter": 0, "sour": 65, "umami": 60, "aromatic": 50 },
-                "receptors": "OTOP1, T1R1/T1R3.",
-                "pairings": ["Sambar", "Milagai Podi", "Coconut Chutney"],
-                "alternatives": ["Dhokla", "Appam", "Rice Cake"],
-                "moleculeId": "192826", "moleculeName": "Maltotriose", "category": "sour"
+                "name": "Cilantro",
+                "classification": "Aromatic",
+                "temperature": "Cold or Ambient",
+                "fatContent": "0.5%",
+                "ph": "5.5 - 6.0",
+                "composition": "Decenal, Dodecenal, Linalool.",
+                "intensity": 60,
+                "nutrients": { "Vitamin K": "52%", "Vitamin A": "12%", "Vitamin C": "5%", "Folate": "4%" },
+                "sensory": { "sweet": 5, "bitter": 25, "sour": 10, "umami": 0, "aromatic": 90 },
+                "receptors": "OR6A2 (Aldehyde receptor - soap perception genetics).",
+                "pairings": ["Lime", "Tomato", "Avocado", "Chili", "Chicken"],
+                "alternatives": ["Parsley", "Thai Basil", "Culantro"],
+                "moleculeId": "5281144", "moleculeName": "Decenal", "category": "aromatic"
             },
             {
                 "name": "Pineapple",
@@ -823,19 +840,19 @@ const foods = [
                 "moleculeId": "7762", "moleculeName": "Ethyl Butyrate", "category": "sweet"
             },
             {
-                "name": "Chapati",
-                "classification": "Aromatic / Wheaty",
-                "temperature": "Hot (70-90°C)",
-                "fatContent": "1% - 2%",
-                "ph": "5.5 - 6.0",
-                "composition": "Amylose, Gluten proteins, Maillard products.",
-                "intensity": 50,
-                "nutrients": { "Fiber": "12%", "Iron": "10%", "Magnesium": "15%", "Energy": "High" },
-                "sensory": { "sweet": 25, "bitter": 5, "sour": 5, "umami": 30, "aromatic": 80 },
-                "receptors": "T1R2/1R3 (Polysaccharides), TRPV1 (Thermal).",
-                "pairings": ["Dal", "Paneer Tikka", "Mixed Veg", "Butter"],
-                "alternatives": ["Roti", "Naan", "Phulka", "Tortilla"],
-                "moleculeId": "53477771", "moleculeName": "Amylose", "category": "aromatic"
+                "name": "Beetroot",
+                "classification": "Sweet / Earthy",
+                "temperature": "Ambient or Cooked",
+                "fatContent": "0.2%",
+                "ph": "5.3 - 6.6",
+                "composition": "Geosmin, Betalains, Inorganic Nitrate.",
+                "intensity": 55,
+                "nutrients": { "Folate": "20%", "Manganese": "14%", "Potassium": "7%", "Nitrate": "High" },
+                "sensory": { "sweet": 70, "bitter": 10, "sour": 10, "umami": 40, "aromatic": 50 },
+                "receptors": "Olfactory receptors (Geosmin detection), T1R2/T1R3.",
+                "pairings": ["Goat Cheese", "Walnuts", "Apple", "Vinegar", "Arugula"],
+                "alternatives": ["Carrots", "Red Cabbage", "Spinach"],
+                "moleculeId": "29746", "moleculeName": "Geosmin", "category": "sweet"
             }
         ];
 
