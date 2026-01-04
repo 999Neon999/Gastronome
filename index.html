@@ -11,24 +11,41 @@
         rel="stylesheet">
     <style>
         :root {
-            --bg-color: #05070a;
-            --accent-color: #61538a;
-            --accent-secondary: #32486e;
-            --accent-gradient: linear-gradient(135deg, #61538a 0%, #32486e 100%);
-            --accent-glow: rgba(97, 83, 138, 0.4);
+            --bg-color: #030508;
+            --accent-color: #8b5cf6;
+            --accent-secondary: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+            --accent-glow: rgba(139, 92, 246, 0.4);
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
             --border-color: rgba(255, 255, 255, 0.08);
-            --glass-effect: blur(20px) saturate(180%);
-            --panel-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            --glass-bg: rgba(15, 20, 28, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
             --font-main: 'Inter', sans-serif;
             --font-display: 'Outfit', sans-serif;
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        @keyframes bg-blob {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
         }
 
         .dynamic-bg {
@@ -38,11 +55,34 @@
             width: 100vw;
             height: 100vh;
             z-index: -1;
-            background-color: #05070a;
-            background-image:
-                radial-gradient(circle at 10% 10%, rgba(97, 83, 138, 0.4) 0%, transparent 60%),
-                radial-gradient(circle at 90% 90%, rgba(50, 72, 110, 0.4) 0%, transparent 60%),
-                radial-gradient(ellipse at 50% 50%, rgba(97, 83, 138, 0.2) 0%, #05070a 100%);
+            background: var(--bg-color);
+            overflow: hidden;
+        }
+
+        .dynamic-bg::before,
+        .dynamic-bg::after {
+            content: '';
+            position: absolute;
+            width: 50vw;
+            height: 50vw;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+            animation: bg-blob 20s infinite alternate;
+        }
+
+        .dynamic-bg::before {
+            background: var(--accent-color);
+            top: -10%;
+            left: -10%;
+        }
+
+        .dynamic-bg::after {
+            background: var(--accent-secondary);
+            bottom: -10%;
+            right: -10%;
+            animation-delay: -10s;
         }
 
         body {
@@ -51,6 +91,7 @@
             line-height: 1.6;
             overflow-x: hidden;
             min-height: 100vh;
+            background: transparent;
         }
 
         #app {
@@ -65,8 +106,12 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 4rem;
-            padding-bottom: 1.5rem;
+            padding: 1.5rem 0;
             border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         .header-actions {
@@ -79,75 +124,100 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--border-color);
             color: white;
-            padding: 0.6rem 1.2rem;
+            padding: 0.75rem 1.75rem;
             border-radius: 99px;
             cursor: pointer;
             font-family: var(--font-main);
-            font-weight: 500;
-            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05rem;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
         }
 
         .secondary-btn:hover {
-            background: var(--accent-color);
-            border-color: var(--accent-color);
-            box-shadow: 0 0 15px var(--accent-glow);
+            background: var(--accent-gradient);
+            border-color: transparent;
+            box-shadow: 0 10px 25px var(--accent-glow);
+            transform: translateY(-2px);
         }
 
         .logo {
             font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 1.5rem;
-            letter-spacing: 0.2rem;
+            font-weight: 800;
+            font-size: 1.75rem;
+            letter-spacing: 0.3rem;
             background: var(--accent-gradient);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            text-shadow: 0 0 30px rgba(97, 83, 138, 0.5);
+            filter: drop-shadow(0 0 15px var(--accent-glow));
         }
 
         .search-container {
             position: relative;
-            width: 400px;
+            width: 450px;
         }
 
         input[type="text"] {
             width: 100%;
-            padding: 1rem 1.5rem;
+            padding: 1.1rem 1.75rem;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--border-color);
             border-radius: 99px;
             color: white;
             font-size: 1rem;
-            transition: all 0.3s ease;
+            transition: var(--transition-smooth);
             outline: none;
+            backdrop-filter: blur(10px);
         }
 
         input[type="text"]:focus {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.07);
             border-color: var(--accent-color);
-            box-shadow: 0 0 20px rgba(97, 83, 138, 0.2);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.25);
+            width: 500px;
+            margin-left: -50px;
         }
 
         .suggestions {
             position: absolute;
-            top: 120%;
+            top: 130%;
             left: 0;
             right: 0;
-            background: rgba(15, 20, 28, 0.95);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px) saturate(150%);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
             overflow: hidden;
             display: none;
             z-index: 100;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            transform-origin: top;
+            animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) scaleY(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scaleY(1);
+            }
         }
 
         .suggestion-item {
-            padding: 1rem 1.5rem;
+            padding: 1.25rem 1.75rem;
             cursor: pointer;
             transition: all 0.2s;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .suggestion-item:last-child {
@@ -155,22 +225,36 @@
         }
 
         .suggestion-item:hover {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.08);
+            padding-left: 2.25rem;
+        }
+
+        .suggestion-item::after {
+            content: '→';
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s;
+        }
+
+        .suggestion-item:hover::after {
+            opacity: 1;
+            transform: translateX(0);
             color: var(--accent-color);
         }
 
         .empty-state {
-            height: 60vh;
+            height: 70vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            transition: all 0.5s ease;
+            transition: var(--transition-smooth);
         }
 
         .empty-hidden {
             opacity: 0;
+            transform: scale(0.95) translateY(-50px);
             pointer-events: none;
             height: 0;
             margin: 0;
@@ -180,227 +264,308 @@
 
         .empty-state h1 {
             font-family: var(--font-display);
-            font-size: 5rem;
+            font-size: 6.5rem;
             font-weight: 800;
-            margin-bottom: 1rem;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 0 50px rgba(97, 83, 138, 0.3);
-        }
-
-        .empty-state p {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-        }
-
-        .content-hidden {
-            opacity: 0;
-            transform: translateY(30px);
-            pointer-events: none;
-            height: 0;
-            overflow: hidden;
-        }
-
-        .content-visible {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: all;
-            height: auto;
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .food-dashboard {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .food-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .food-header h1 {
-            font-family: var(--font-display);
-            font-size: 6rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
             background: var(--accent-gradient);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
             letter-spacing: -0.05em;
-            filter: drop-shadow(0 0 20px rgba(97, 83, 138, 0.3));
+            line-height: 1;
+            animation: titleReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes titleReveal {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+                filter: blur(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .empty-state p {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            font-weight: 400;
+        }
+
+        .content-hidden {
+            opacity: 0;
+            transform: translateY(50px) scale(0.98);
+            pointer-events: none;
+            height: 0;
+            visibility: hidden;
+        }
+
+        .content-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: all;
+            height: auto;
+            visibility: visible;
+            transition: var(--transition-smooth);
+        }
+
+        .food-dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 6rem;
+        }
+
+        .food-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .food-header h1 {
+            font-family: var(--font-display);
+            font-size: 7.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.06em;
+            filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.25));
         }
 
         .tag {
             display: inline-block;
-            padding: 0.5rem 1.5rem;
-            background: var(--accent-glow);
+            padding: 0.75rem 2rem;
+            background: var(--accent-gradient);
             border-radius: 99px;
             text-transform: uppercase;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.1rem;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.15rem;
             color: #fff;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 30px var(--accent-glow);
         }
 
         .hero-stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-bottom: 3rem;
+            gap: 2.5rem;
+            margin-bottom: 4rem;
         }
 
         .stat-card {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 2rem;
-            border-radius: 24px;
-            border: 1px solid var(--border-color);
+            background: var(--glass-bg);
+            padding: 2.5rem;
+            border-radius: 32px;
+            border: 1px solid var(--glass-border);
             text-align: center;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(20px);
+            transition: var(--transition-smooth);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            background: rgba(139, 92, 246, 0.05);
         }
 
         .stat-label {
-            font-size: 0.65rem;
+            font-size: 0.75rem;
             color: var(--text-secondary);
             text-transform: uppercase;
-            letter-spacing: 0.05rem;
-            margin-bottom: 0.5rem;
+            letter-spacing: 0.1rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
         }
 
         .stat-value {
             font-family: var(--font-display);
-            font-size: 1.75rem;
-            font-weight: 700;
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: #fff;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
         .details-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            perspective: 1000px;
+            gap: 2.5rem;
+            perspective: 2000px;
         }
 
         .card {
-            background: rgba(15, 20, 28, 0.6);
-            padding: 2.5rem;
-            border-radius: 32px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--glass-bg);
+            padding: 3rem;
+            border-radius: 40px;
+            border: 1px solid var(--glass-border);
             backdrop-filter: blur(40px) saturate(200%);
-            transition: transform 0.1s ease-out, border-color 0.4s ease, box-shadow 0.4s ease;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            transition: transform 0.1s ease-out, border-color 0.4s ease, box-shadow 0.6s ease, background 0.6s ease;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
             transform-style: preserve-3d;
             position: relative;
             overflow: hidden;
         }
 
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
         .card>* {
-            transform: translateZ(20px);
+            transform: translateZ(30px);
         }
 
         .card:hover {
-            border-color: var(--accent-color);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 20px rgba(139, 92, 246, 0.1);
         }
 
         .card h3 {
             font-family: var(--font-display);
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             color: var(--accent-color);
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
         }
 
         .card h3::before {
             content: '';
             display: inline-block;
-            width: 12px;
-            height: 12px;
+            width: 8px;
+            height: 24px;
             background: var(--accent-gradient);
-            border-radius: 3px;
+            border-radius: 4px;
         }
 
         .card p,
         .card li {
-            font-size: 0.95rem;
+            font-size: 1.05rem;
             color: var(--text-secondary);
             list-style: none;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 400;
         }
 
         .molecule-viz {
-            background: #000;
-            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 24px;
             overflow: hidden;
-            height: 250px;
+            height: 280px;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
+            border: 1px solid var(--border-color);
         }
 
         .molecule-viz img {
-            max-width: 90%;
-            max-height: 90%;
+            max-width: 80%;
+            max-height: 80%;
             mix-blend-mode: lighten;
+            filter: drop-shadow(0 0 20px var(--accent-glow));
+            transition: var(--transition-smooth);
+        }
+
+        .molecule-viz:hover img {
+            transform: scale(1.1) rotate(5deg);
         }
 
         .meter-container {
-            margin-top: 1rem;
+            margin-top: 1.5rem;
         }
 
         .meter-label {
             display: flex;
             justify-content: space-between;
-            font-size: 0.75rem;
+            font-size: 0.85rem;
             color: var(--text-secondary);
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
         }
 
         .meter-bar {
-            height: 6px;
+            height: 10px;
             background: rgba(255, 255, 255, 0.05);
-            border-radius: 3px;
+            border-radius: 5px;
             overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
         }
 
         .meter-fill {
             height: 100%;
             background: var(--accent-gradient);
-            border-radius: 3px;
-            transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 5px;
+            box-shadow: 0 0 15px var(--accent-glow);
+            transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .nutrient-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
         }
 
         .nutrient-item {
-            background: rgba(255, 255, 255, 0.02);
-            padding: 0.8rem;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+
+        .nutrient-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
         }
 
         .n-label {
-            display: block;
-            font-size: 0.65rem;
+            font-size: 0.75rem;
             color: var(--text-secondary);
             text-transform: uppercase;
-            margin-bottom: 0.2rem;
+            font-weight: 700;
+            letter-spacing: 0.05rem;
         }
 
         .n-value {
-            font-weight: 600;
-            font-size: 1rem;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .oav-box {
+            display: inline-block;
+            background: var(--accent-gradient);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            margin-left: 0.75rem;
+            vertical-align: middle;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
         }
 
         @media (max-width: 1100px) {
@@ -411,7 +576,11 @@
             }
 
             .food-header h1 {
-                font-size: 4rem;
+                font-size: 5rem;
+            }
+
+            .empty-state h1 {
+                font-size: 4.5rem;
             }
         }
 
@@ -424,8 +593,8 @@
 
             .header {
                 flex-direction: column;
-                gap: 1.5rem;
-                text-align: center;
+                gap: 2rem;
+                padding: 2rem 0;
             }
 
             .search-container {
@@ -479,7 +648,7 @@
             <div class="details-grid">
                 <div class="card">
                     <h3>Chemical Composition</h3>
-                    <p id="val-composition">Caffeine, Chlorogenic acid, Trigonelline, Kahweol, Cafestol.</p>
+                    <div id="val-composition"></div>
                 </div>
                 <div class="card">
                     <h3>Molecular Structure</h3>
@@ -561,12 +730,23 @@
                 "fatContent": "0.2% - 0.5%",
                 "ph": "4.8 - 5.1",
                 "composition": "Caffeine, Chlorogenic acid, Trigonelline, Kahweol, Cafestol.",
+                "flavorActive": [
+                    { "name": "2-Furfurylthiol", "note": "Roasty / Coffee" },
+                    { "name": "Sotolon", "note": "Maple / Sweet" },
+                    { "name": "Methional", "note": "Savory / Potato" },
+                    { "name": "2-Ethyl-3,5-dimethylpyrazine", "note": "Earthy / Roasted" }
+                ],
                 "intensity": 85,
                 "nutrients": { "Magnesium": "1%", "Potassium": "3%", "Riboflavin": "2%", "Niacin": "2%" },
                 "sensory": { "sweet": 15, "bitter": 85, "sour": 40, "umami": 10, "aromatic": 95 },
                 "receptors": "Adenosine receptors (A1, A2A), TRPV1 (thermal), TAS2Rs (bitter).",
                 "pairings": ["Hazelnut", "Chocolate", "Cardamom", "Vanilla", "Caramel"],
-                "alternatives": ["Chicory", "Barley Coffee", "Yerba Mate", "Matcha"],
+                "alternatives": [
+                    { "name": "Chicory", "oav": 18 },
+                    { "name": "Barley Coffee", "oav": 12 },
+                    { "name": "Yerba Mate", "oav": 22 },
+                    { "name": "Matcha", "oav": 25 }
+                ],
                 "moleculeId": "2519", "moleculeName": "Caffeine", "category": "bitter"
             },
             {
@@ -576,12 +756,21 @@
                 "fatContent": "30% - 40%",
                 "ph": "5.4 - 5.8",
                 "composition": "Theobromine, Anandamide, Phenylethylamine, Flavanols.",
+                "flavorActive": [
+                    { "name": "Isovaleric acid", "note": "Acidic / Cocoa" },
+                    { "name": "Phenylethyl acetate", "note": "Honey / Floral" },
+                    { "name": "Dimethyl trisulfide", "note": "Sulfurous / Savory" }
+                ],
                 "intensity": 75,
                 "nutrients": { "Iron": "67%", "Magnesium": "58%", "Copper": "89%", "Manganese": "98%" },
                 "sensory": { "sweet": 45, "bitter": 70, "sour": 10, "umami": 5, "aromatic": 80 },
                 "receptors": "Adenosine receptors, Cannabinoid receptors (CB1/CB2 indirectly), TAS2Rs.",
                 "pairings": ["Sea Salt", "Red Wine", "Orange", "Mint", "Chili"],
-                "alternatives": ["Carob", "Milk Chocolate", "Cocoa Nibs"],
+                "alternatives": [
+                    { "name": "Carob", "oav": 14 },
+                    { "name": "Milk Chocolate", "oav": 12 },
+                    { "name": "Cocoa Nibs", "oav": 35 }
+                ],
                 "moleculeId": "5429", "moleculeName": "Theobromine", "category": "sweet"
             },
             {
@@ -591,12 +780,21 @@
                 "fatContent": "0.2%",
                 "ph": "4.3 - 4.9",
                 "composition": "Lycopene, Glutamic acid, Vitamin C, Quercetin.",
+                "flavorActive": [
+                    { "name": "(Z)-3-Hexenal", "note": "Grassy / Fresh" },
+                    { "name": "3-Methylbutanal", "note": "Fruity / Malty" },
+                    { "name": "Methyl salicylate", "note": "Minty / Spicy" }
+                ],
                 "intensity": 45,
                 "nutrients": { "Vitamin C": "28%", "Vitamin K": "12%", "Potassium": "5%", "Folate": "4%" },
                 "sensory": { "sweet": 30, "bitter": 5, "sour": 65, "umami": 80, "aromatic": 40 },
                 "receptors": "T1R1/T1R3 (umami), OTOP1 (sour), TRPV1.",
                 "pairings": ["Basil", "Mozzarella", "Olive Oil", "Garlic", "Balsamic"],
-                "alternatives": ["Red Bell Pepper", "Tamarind", "Tomatillo"],
+                "alternatives": [
+                    { "name": "Red Bell Pepper", "oav": 15 },
+                    { "name": "Tamarind", "oav": 22 },
+                    { "name": "Tomatillo", "oav": 8 }
+                ],
                 "moleculeId": "5280435", "moleculeName": "Lycopene", "category": "umami"
             },
             {
@@ -606,12 +804,22 @@
                 "fatContent": "0.3%",
                 "ph": "2.0 - 2.6",
                 "composition": "Citric acid, Limonene, Vitamin C, Eriocitrin.",
+                "flavorActive": [
+                    { "name": "Limonene", "note": "Citrus / Zesty" },
+                    { "name": "Citral", "note": "Lemon / Sharp" },
+                    { "name": "Geranial", "note": "Floral / Citrus" }
+                ],
                 "intensity": 90,
                 "nutrients": { "Vitamin C": "51%", "Potassium": "2%", "Vitamin B6": "1%", "Fiber": "4%" },
                 "sensory": { "sweet": 10, "bitter": 15, "sour": 95, "umami": 0, "aromatic": 85 },
                 "receptors": "OTOP1 (proton channels), TAS2Rs (peel), TRPM8 (cooling effect).",
                 "pairings": ["Fish", "Honey", "Ginger", "Blueberry", "Thyme"],
-                "alternatives": ["Lime", "Vinegar", "Citric Acid powder", "Yuzu"],
+                "alternatives": [
+                    { "name": "Lime", "oav": 45 },
+                    { "name": "Vinegar", "oav": 12 },
+                    { "name": "Citric Acid powder", "oav": 5 },
+                    { "name": "Yuzu", "oav": 60 }
+                ],
                 "moleculeId": "311", "moleculeName": "Citric Acid", "category": "sour"
             },
             {
@@ -621,12 +829,22 @@
                 "fatContent": "0.1%",
                 "ph": "7.0 - 8.0",
                 "composition": "EGCG (Epigallocatechin gallate), L-Theanine, Caffeine.",
+                "flavorActive": [
+                    { "name": "L-Theanine", "note": "Umami / Brothy" },
+                    { "name": "Dimethyl sulfide", "note": "Seaweed / Nutty" },
+                    { "name": "(Z)-3-Hexenyl hexanoate", "note": "Green / Leafy" }
+                ],
                 "intensity": 60,
                 "nutrients": { "Manganese": "15%", "Fluoride": "31%", "Catechins": "High", "L-Theanine": "High" },
                 "sensory": { "sweet": 5, "bitter": 60, "sour": 10, "umami": 40, "aromatic": 75 },
                 "receptors": "TAS2Rs, T1R1/T1R3 (L-Theanine umami), Adenosine.",
                 "pairings": ["Honey", "Lemon", "Jasmine", "Ginger", "Rice"],
-                "alternatives": ["White Tea", "Oolong", "Matcha", "Tulsi"],
+                "alternatives": [
+                    { "name": "White Tea", "oav": 12 },
+                    { "name": "Oolong", "oav": 18 },
+                    { "name": "Matcha", "oav": 55 },
+                    { "name": "Tulsi", "oav": 30 }
+                ],
                 "moleculeId": "65064", "moleculeName": "EGCG", "category": "aromatic"
             },
             {
@@ -636,12 +854,21 @@
                 "fatContent": "0%",
                 "ph": "3.2 - 4.5",
                 "composition": "Fructose, Glucose, Gluconic Acid, Hydrogen Peroxide, Pollen.",
+                "flavorActive": [
+                    { "name": "Phenylacetaldehyde", "note": "Floral / Rose" },
+                    { "name": "Methyl anthranilate", "note": "Grape / Fruity" },
+                    { "name": "Furfuryl alcohol", "note": "Caramel / Burnt" }
+                ],
                 "intensity": 80,
                 "nutrients": { "Carbohydrates": "82g", "Sugars": "81g", "Antioxidants": "High", "Enzymes": "Varies" },
                 "sensory": { "sweet": 95, "bitter": 5, "sour": 20, "umami": 0, "aromatic": 85 },
                 "receptors": "T1R2/T1R3 (sweet), TRPV1 (if heated).",
                 "pairings": ["Blue Cheese", "Lemon", "Walnuts", "Yogurt", "Tea"],
-                "alternatives": ["Maple Syrup", "Agave Nectar", "Date Syrup"],
+                "alternatives": [
+                    { "name": "Maple Syrup", "oav": 35 },
+                    { "name": "Agave Nectar", "oav": 18 },
+                    { "name": "Date Syrup", "oav": 25 }
+                ],
                 "moleculeId": "5988", "moleculeName": "Fructose", "category": "sweet"
             },
             {
@@ -651,12 +878,22 @@
                 "fatContent": "0.5%",
                 "ph": "5.3 - 6.3",
                 "composition": "Allicin, Diallyl disulfide, S-allyl cysteine, Selenium.",
+                "flavorActive": [
+                    { "name": "Diallyl trisulfide", "note": "Pungent / Garlic" },
+                    { "name": "Allyl methyl trisulfide", "note": "Sulfurous / Spicy" },
+                    { "name": "2-Vinyl-1,3-dithiane", "note": "Roasted / Savory" }
+                ],
                 "intensity": 95,
                 "nutrients": { "Manganese": "23%", "Vitamin B6": "17%", "Vitamin C": "15%", "Selenium": "6%" },
                 "sensory": { "sweet": 10, "bitter": 20, "sour": 5, "umami": 70, "aromatic": 100 },
                 "receptors": "TRPA1 (pungency), TRPV1, T1R1/T1R3.",
                 "pairings": ["Olive Oil", "Thyme", "Butter", "Red Chili", "Lemon"],
-                "alternatives": ["Shallots", "Leeks", "Asafoetida", "Chives"],
+                "alternatives": [
+                    { "name": "Shallots", "oav": 15 },
+                    { "name": "Leeks", "oav": 8 },
+                    { "name": "Asafoetida", "oav": 100 },
+                    { "name": "Chives", "oav": 12 }
+                ],
                 "moleculeId": "65036", "moleculeName": "Allicin", "category": "aromatic"
             },
             {
@@ -666,12 +903,21 @@
                 "fatContent": "0.5%",
                 "ph": "3.9 - 4.5",
                 "composition": "Lactic acid, Capsaicin, Mannitol, Glucosinolates.",
+                "flavorActive": [
+                    { "name": "Propionic acid", "note": "Pungent / Vinegar" },
+                    { "name": "Ethyl acetate", "note": "Fruity / Sharp" },
+                    { "name": "Methionol", "note": "Savory / Meaty" }
+                ],
                 "intensity": 88,
                 "nutrients": { "Probiotics": "Very High", "Vitamin K": "40%", "Vitamin C": "18%", "Iron": "11%" },
                 "sensory": { "sweet": 15, "bitter": 10, "sour": 80, "umami": 85, "aromatic": 70 },
                 "receptors": "OTOP1 (sour), TRPV1 (heat), T1R1/T1R3 (umami).",
                 "pairings": ["Pork Belly", "Rice", "Tofu", "Seaweed", "Grilled Cheese"],
-                "alternatives": ["Sauerkraut", "Pickled Radish", "Kombucha (savory)"],
+                "alternatives": [
+                    { "name": "Sauerkraut", "oav": 22 },
+                    { "name": "Pickled Radish", "oav": 15 },
+                    { "name": "Kombucha", "oav": 12 }
+                ],
                 "moleculeId": "1546651", "moleculeName": "Lactic Acid", "category": "sour"
             },
             {
@@ -681,12 +927,21 @@
                 "fatContent": "1.2%",
                 "ph": "4.0 - 4.8",
                 "composition": "Acetic acid, Ethanol, Cyclotenes, Pyrimidines.",
+                "flavorActive": [
+                    { "name": "2-Acetyl-1-pyrroline", "note": "Popcorn / Bread" },
+                    { "name": "Methional", "note": "Malty / Toasty" },
+                    { "name": "Acetic acid", "note": "Vinegar / Sharp" }
+                ],
                 "intensity": 55,
                 "nutrients": { "Selenium": "22%", "Manganese": "16%", "Iron": "10%", "Folate": "8%" },
                 "sensory": { "sweet": 20, "bitter": 10, "sour": 60, "umami": 40, "aromatic": 65 },
                 "receptors": "OTOP1, T1R2/T1R3 (low level starch sugars).",
                 "pairings": ["Salted Butter", "Avocado", "Poached Egg", "Olive Oil", "Soup"],
-                "alternatives": ["Baguette", "Rye Bread", "Focaccia"],
+                "alternatives": [
+                    { "name": "Baguette", "oav": 10 },
+                    { "name": "Rye Bread", "oav": 18 },
+                    { "name": "Focaccia", "oav": 14 }
+                ],
                 "moleculeId": "176", "moleculeName": "Acetic Acid", "category": "sour"
             },
             {
@@ -696,12 +951,21 @@
                 "fatContent": "0.37%",
                 "ph": "4.7 - 5.4",
                 "composition": "Capsaicin, Dihydrocapsaicin, Vitamin C, Vitamin A.",
+                "flavorActive": [
+                    { "name": "Capsaicin", "note": "Pungent / Heat" },
+                    { "name": "2-Isobutyl-3-methoxypyrazine", "note": "Bell Pepper / Green" },
+                    { "name": "(Z)-3-Hexenyl butyrate", "note": "Fruity / Grassy" }
+                ],
                 "intensity": 98,
                 "nutrients": { "Vitamin C": "66%", "Vitamin B6": "9%", "Vitamin A": "4%", "Capsaicin": "High" },
                 "sensory": { "sweet": 10, "bitter": 10, "sour": 5, "umami": 5, "aromatic": 90 },
                 "receptors": "TRPV1 (Heat), TRPA1 (Pungency).",
                 "pairings": ["Cilantro", "Lime", "Tomato", "Cheddar Cheese", "Tequila"],
-                "alternatives": ["Serrano Pepper", "Habanero", "Red Chili Flakes"],
+                "alternatives": [
+                    { "name": "Serrano Pepper", "oav": 55 },
+                    { "name": "Habanero", "oav": 250 },
+                    { "name": "Red Chili Flakes", "oav": 40 }
+                ],
                 "moleculeId": "1548943", "moleculeName": "Capsaicin", "category": "aromatic"
             },
             {
@@ -711,12 +975,21 @@
                 "fatContent": "0.6%",
                 "ph": "5.5 - 6.5",
                 "composition": "Allyl isothiocyanate, 6-methylthiohexyl isothiocyanate.",
+                "flavorActive": [
+                    { "name": "Allyl isothiocyanate", "note": "Pungent / Mustard" },
+                    { "name": "6-Methylthiohexyl isothiocyanate", "note": "Earthy / Radish" },
+                    { "name": "Phenylethyl isothiocyanate", "note": "Peppery / Sharp" }
+                ],
                 "intensity": 99,
                 "nutrients": { "Vitamin C": "70%", "Manganese": "19%", "Magnesium": "17%", "Calcium": "13%" },
                 "sensory": { "sweet": 5, "bitter": 20, "sour": 5, "umami": 10, "aromatic": 100 },
                 "receptors": "TRPA1 (nasal pungency), TRPV1.",
                 "pairings": ["Sushi", "Soy Sauce", "Ginger", "Steak", "Soba"],
-                "alternatives": ["Horseradish", "Mustard", "Radish"],
+                "alternatives": [
+                    { "name": "Horseradish", "oav": 120 },
+                    { "name": "Mustard", "oav": 85 },
+                    { "name": "Radish", "oav": 15 }
+                ],
                 "moleculeId": "66308", "moleculeName": "Allyl isothiocyanate", "category": "aromatic"
             },
             {
@@ -726,12 +999,21 @@
                 "fatContent": "28% - 35%",
                 "ph": "4.8 - 6.0",
                 "composition": "2-Heptanone, Methyl ketones, Penicillium roqueforti.",
+                "flavorActive": [
+                    { "name": "2-Heptanone", "note": "Cheesy / Blue" },
+                    { "name": "1-Octen-3-ol", "note": "Mushroom / Earthy" },
+                    { "name": "Butanoic acid", "note": "Acidic / Sharp" }
+                ],
                 "intensity": 92,
                 "nutrients": { "Calcium": "38%", "Phosphorus": "24%", "Vitamin B12": "20%", "Sodium": "50%" },
                 "sensory": { "sweet": 5, "bitter": 15, "sour": 40, "umami": 95, "aromatic": 90 },
                 "receptors": "TAS1R1/TAS1R3 (umami), Olfactory receptors (pungency).",
                 "pairings": ["Honey", "Figs", "Walnuts", "Pear", "Steak"],
-                "alternatives": ["Gorgonzola", "Roquefort", "Stillman"],
+                "alternatives": [
+                    { "name": "Gorgonzola", "oav": 95 },
+                    { "name": "Roquefort", "oav": 110 },
+                    { "name": "Stilton", "oav": 80 }
+                ],
                 "moleculeId": "8051", "moleculeName": "2-Heptanone", "category": "umami"
             },
             {
@@ -741,12 +1023,21 @@
                 "fatContent": "0.8%",
                 "ph": "5.6 - 5.9",
                 "composition": "Gingerol, Shogaol, Zingerone, Bisabolene.",
+                "flavorActive": [
+                    { "name": "[6]-Gingerol", "note": "Pungent / Heat" },
+                    { "name": "Zingiberene", "note": "Spicy / Woody" },
+                    { "name": "Citral", "note": "Lemon-like / Fresh" }
+                ],
                 "intensity": 85,
                 "nutrients": { "Magnesium": "11%", "Potassium": "12%", "Vitamin B6": "8%", "Manganese": "11%" },
                 "sensory": { "sweet": 20, "bitter": 10, "sour": 15, "umami": 5, "aromatic": 95 },
                 "receptors": "TRPV1 (heat), TRPA1, Olfactory receptors.",
                 "pairings": ["Lemon", "Honey", "Soy Sauce", "Chicken", "Cinnamon"],
-                "alternatives": ["Galangal", "Turmeric", "Cardamom"],
+                "alternatives": [
+                    { "name": "Galangal", "oav": 40 },
+                    { "name": "Turmeric", "oav": 15 },
+                    { "name": "Cardamom", "oav": 55 }
+                ],
                 "moleculeId": "442430", "moleculeName": "Gingerol", "category": "aromatic"
             },
             {
@@ -756,12 +1047,21 @@
                 "fatContent": "1.2%",
                 "ph": "5.0 - 6.0",
                 "composition": "Cinnamaldehyde, Cinnamic acid, Eugenol.",
+                "flavorActive": [
+                    { "name": "Cinnamaldehyde", "note": "Sweet / Spicy" },
+                    { "name": "Eugenol", "note": "Clove-like / Warm" },
+                    { "name": "Linalool", "note": "Floral / Citrus" }
+                ],
                 "intensity": 70,
                 "nutrients": { "Manganese": "17%", "Calcium": "8%", "Fiber": "4g", "Iron": "4%" },
                 "sensory": { "sweet": 60, "bitter": 30, "sour": 5, "umami": 0, "aromatic": 100 },
                 "receptors": "TRPA1 (sweet/burn), T1R2/T1R3 (sweetness enhancer).",
                 "pairings": ["Apple", "Chocolate", "Coffee", "Ginger", "Oatmeal"],
-                "alternatives": ["Nutmeg", "Allspice", "Cloves"],
+                "alternatives": [
+                    { "name": "Nutmeg", "oav": 30 },
+                    { "name": "Allspice", "oav": 25 },
+                    { "name": "Cloves", "oav": 115 }
+                ],
                 "moleculeId": "637511", "moleculeName": "Cinnamaldehyde", "category": "sweet"
             },
             {
@@ -771,12 +1071,21 @@
                 "fatContent": "0.1% - 0.3%",
                 "ph": "6.0 - 6.5",
                 "composition": "Amylopectin, Amylose, Lactic Acid (from fermentation), Essential Amino Acids.",
+                "flavorActive": [
+                    { "name": "Acetoin", "note": "Buttery / Creamy" },
+                    { "name": "Diacetyl", "note": "Butter / Nutty" },
+                    { "name": "Acetic acid", "note": "Sour / Mildly Sharp" }
+                ],
                 "intensity": 30,
                 "nutrients": { "Carbohydrates": "20%", "Protein": "3%", "Fiber": "1%", "Fat": "0%" },
                 "sensory": { "sweet": 10, "bitter": 0, "sour": 25, "umami": 15, "aromatic": 20 },
                 "receptors": "T1R2/T1R3 (sweet - low), OTOP1 (sour - mild fermentation).",
                 "pairings": ["Sambar", "Coconut Chutney", "Molagapodi", "Ghee"],
-                "alternatives": ["Dosa", "Appam", "Rice Cakes"],
+                "alternatives": [
+                    { "name": "Dosa", "oav": 15 },
+                    { "name": "Appam", "oav": 12 },
+                    { "name": "Rice Cakes", "oav": 5 }
+                ],
                 "moleculeId": "1546651", "moleculeName": "Lactic Acid", "category": "sour"
             },
             {
@@ -786,12 +1095,21 @@
                 "fatContent": "0.3%",
                 "ph": "3.3 - 3.7",
                 "composition": "Furaneol, Vitamin C, Anthocyanins, Ellagic Acid.",
+                "flavorActive": [
+                    { "name": "Furaneol", "note": "Caramel / Sweet" },
+                    { "name": "Methyl butyrate", "note": "Fruity / Pineapple" },
+                    { "name": "Ethyl hexanoate", "note": "Fruity / Winey" }
+                ],
                 "intensity": 65,
                 "nutrients": { "Vitamin C": "97%", "Manganese": "24%", "Folate": "6%", "Potassium": "4%" },
                 "sensory": { "sweet": 75, "bitter": 5, "sour": 50, "umami": 0, "aromatic": 95 },
                 "receptors": "T1R2/T1R3 (sweet), OTOP1 (sour), Olfactory receptors (Furaneol).",
                 "pairings": ["Cream", "Chocolate", "Balsamic Vinegar", "Basil", "Champagne"],
-                "alternatives": ["Raspberry", "Blueberry", "Cherry"],
+                "alternatives": [
+                    { "name": "Raspberry", "oav": 48 },
+                    { "name": "Blueberry", "oav": 18 },
+                    { "name": "Cherry", "oav": 30 }
+                ],
                 "moleculeId": "19451", "moleculeName": "Furaneol", "category": "aromatic"
             },
             {
@@ -801,12 +1119,21 @@
                 "fatContent": "5% - 10% (depending on oil/ghee)",
                 "ph": "6.2 - 6.8",
                 "composition": "Starch, Acetic Acid, Lactic Acid, Maillard Reaction Products.",
+                "flavorActive": [
+                    { "name": "2-Acetyl-1-pyrroline", "note": "Crusty / Roasted" },
+                    { "name": "Butanoic acid", "note": "Dairy / Fermented" },
+                    { "name": "Sotolon", "note": "Curry-like / Spicy" }
+                ],
                 "intensity": 55,
                 "nutrients": { "Carbohydrates": "35%", "Protein": "5%", "Fat": "8%", "Fiber": "2%" },
                 "sensory": { "sweet": 5, "bitter": 5, "sour": 30, "umami": 40, "aromatic": 60 },
                 "receptors": "T1R1/T1R3 (umami), OTOP1, TRPV1 (thermal).",
                 "pairings": ["Sambar", "Potato Masala", "Chutney", "Butter"],
-                "alternatives": ["Uttapam", "Pancake", "Crepe"],
+                "alternatives": [
+                    { "name": "Uttapam", "oav": 18 },
+                    { "name": "Pancake", "oav": 12 },
+                    { "name": "Crepe", "oav": 10 }
+                ],
                 "moleculeId": "176", "moleculeName": "Acetic Acid", "category": "sour"
             },
             {
@@ -816,12 +1143,21 @@
                 "fatContent": "1% - 3%",
                 "ph": "6.5 - 7.0",
                 "composition": "Gluten, Starch, Ferulic Acid, Wheat germ oil.",
+                "flavorActive": [
+                    { "name": "2-Acetyl-1-pyrroline", "note": "Wheaty / Nutty" },
+                    { "name": "Hexanal", "note": "Green / Fatty" },
+                    { "name": "Ferulic acid", "note": "Grainy / Earthy" }
+                ],
                 "intensity": 40,
                 "nutrients": { "Fiber": "15%", "Protein": "10%", "Carbohydrates": "45%", "Magnesium": "12%" },
                 "sensory": { "sweet": 10, "bitter": 5, "sour": 0, "umami": 20, "aromatic": 45 },
                 "receptors": "T1R2/T1R3 (starch breakdown), Olfactory receptors (roasted grain).",
                 "pairings": ["Dal", "Paneer", "Vegetable Curry", "Pickle"],
-                "alternatives": ["Roti", "Naan", "Phulka"],
+                "alternatives": [
+                    { "name": "Roti", "oav": 12 },
+                    { "name": "Naan", "oav": 18 },
+                    { "name": "Phulka", "oav": 8 }
+                ],
                 "moleculeId": "445858", "moleculeName": "Ferulic Acid", "category": "aromatic"
             },
             {
@@ -831,12 +1167,21 @@
                 "fatContent": "0.2%",
                 "ph": "5.3 - 6.6",
                 "composition": "Geosmin, Betalains, Inorganic Nitrate.",
+                "flavorActive": [
+                    { "name": "Geosmin", "note": "Soil / Earthy" },
+                    { "name": "Isobutyl butyl tartrate", "note": "Fruity / Sweet" },
+                    { "name": "Decanoic acid", "note": "Sour / Fatty" }
+                ],
                 "intensity": 55,
                 "nutrients": { "Folate": "20%", "Manganese": "14%", "Potassium": "7%", "Nitrate": "High" },
                 "sensory": { "sweet": 70, "bitter": 10, "sour": 10, "umami": 40, "aromatic": 50 },
                 "receptors": "Olfactory receptors (Geosmin detection), T1R2/T1R3.",
                 "pairings": ["Goat Cheese", "Walnuts", "Apple", "Vinegar", "Arugula"],
-                "alternatives": ["Carrots", "Red Cabbage", "Spinach"],
+                "alternatives": [
+                    { "name": "Carrots", "oav": 8 },
+                    { "name": "Red Cabbage", "oav": 12 },
+                    { "name": "Spinach", "oav": 6 }
+                ],
                 "moleculeId": "29746", "moleculeName": "Geosmin", "category": "sweet"
             }
         ];
@@ -874,70 +1219,131 @@
         }
 
         function showFood(food) {
-            foodName.textContent = food.name;
-            foodClass.textContent = food.classification;
-            valTemp.textContent = food.temperature;
-            valFat.textContent = food.fatContent;
-            valPh.textContent = food.ph;
-            valComposition.textContent = food.composition;
-            valReceptors.textContent = food.receptors;
+            // Smoothly hide and then reveal content
+            mainContent.classList.remove('content-visible');
+            mainContent.classList.add('content-hidden');
 
-            renderList(valPairings, food.pairings);
-            renderList(valAlternatives, food.alternatives);
-            renderNutrients(valNutrients, food.nutrients);
+            setTimeout(() => {
+                foodName.textContent = food.name;
+                foodClass.textContent = food.classification;
+                valTemp.textContent = food.temperature;
+                valFat.textContent = food.fatContent;
+                valPh.textContent = food.ph;
 
-            mIntensity.style.width = food.intensity + '%';
-            valIntensityText.textContent = food.intensity + '%';
+                // Update composition to include flavor active compounds
+                renderComposition(valComposition, food.composition, food.flavorActive);
 
-            mSweet.style.width = food.sensory.sweet + '%';
-            mBitter.style.width = food.sensory.bitter + '%';
-            mSour.style.width = food.sensory.sour + '%';
-            mUmami.style.width = food.sensory.umami + '%';
-            mAromatic.style.width = (food.sensory.aromatic || 50) + '%';
+                valReceptors.textContent = food.receptors;
 
-            moleculeImg.src = `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${food.moleculeId}/PNG`;
-            moleculeImg.style.display = 'block';
+                renderList(valPairings, food.pairings);
+                renderList(valAlternatives, food.alternatives);
+                renderNutrients(valNutrients, food.nutrients);
 
-            emptyState.classList.add('empty-hidden');
-            mainContent.classList.remove('content-hidden');
-            mainContent.classList.add('content-visible');
+                // Delay meter animations for visual effect
+                setTimeout(() => {
+                    mIntensity.style.width = food.intensity + '%';
+                    valIntensityText.textContent = food.intensity + '%';
 
-            suggestionsContainer.style.display = 'none';
-            searchInput.value = '';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+                    mSweet.style.width = food.sensory.sweet + '%';
+                    mBitter.style.width = food.sensory.bitter + '%';
+                    mSour.style.width = food.sensory.sour + '%';
+                    mUmami.style.width = food.sensory.umami + '%';
+                    mAromatic.style.width = (food.sensory.aromatic || 50) + '%';
+                }, 100);
+
+                moleculeImg.src = `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${food.moleculeId}/PNG`;
+                moleculeImg.style.display = 'block';
+
+                emptyState.classList.add('empty-hidden');
+                mainContent.classList.remove('content-hidden');
+                mainContent.classList.add('content-visible');
+
+                suggestionsContainer.style.display = 'none';
+                searchInput.value = '';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+
+        function renderComposition(container, generalComp, flavorActive) {
+            container.innerHTML = `<p style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-secondary); opacity: 0.8;">${generalComp}</p>`;
+
+            const activeHeader = document.createElement('div');
+            activeHeader.innerHTML = `<h4 style="font-size: 0.8rem; color: var(--accent-color); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1rem;">Flavor-Active Compounds</h4>`;
+            container.appendChild(activeHeader);
+
+            const compoundGrid = document.createElement('div');
+            compoundGrid.style.display = 'flex';
+            compoundGrid.style.flexDirection = 'column';
+            compoundGrid.style.gap = '0.75rem';
+
+            flavorActive.forEach((compound, index) => {
+                const item = document.createElement('div');
+                item.style.background = 'rgba(255, 255, 255, 0.03)';
+                item.style.padding = '0.75rem 1rem';
+                item.style.borderRadius = '12px';
+                item.style.border = '1px solid var(--border-color)';
+                item.style.animation = `titleReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.1}s backwards`;
+                item.innerHTML = `
+                    <div style="font-weight: 700; font-size: 0.85rem; color: #fff;">${compound.name}</div>
+                    <div style="font-size: 0.7rem; color: var(--accent-color); opacity: 0.9;">${compound.note}</div>
+                `;
+                compoundGrid.appendChild(item);
+            });
+            container.appendChild(compoundGrid);
         }
 
         function renderList(container, items) {
             container.innerHTML = '';
-            items.forEach(item => {
+            items.forEach((item, index) => {
                 const li = document.createElement('li');
-                li.textContent = item;
+                li.style.position = 'relative';
+                li.style.marginBottom = '0.75rem';
+                li.style.display = 'flex';
+                li.style.alignItems = 'center';
+                li.style.gap = '0.5rem';
+
+                if (typeof item === 'object' && item.oav) {
+                    li.innerHTML = `<span style="color: var(--text-secondary);">${item.name}</span><span class="oav-box">OAV ${item.oav}</span>`;
+                } else {
+                    li.textContent = item;
+                    li.style.color = 'var(--text-secondary)';
+                }
+
+                // Add staggered animation
+                li.style.animation = `titleReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.1}s backwards`;
                 container.appendChild(li);
             });
         }
 
         function renderNutrients(container, nutrients) {
             container.innerHTML = '';
-            Object.entries(nutrients).forEach(([label, value]) => {
+            Object.entries(nutrients).forEach(([label, value], index) => {
                 const div = document.createElement('div');
                 div.className = 'nutrient-item';
                 div.innerHTML = `<span class="n-label">${label}</span><span class="n-value">${value}</span>`;
+                div.style.animation = `titleReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${index * 0.1}s backwards`;
                 container.appendChild(div);
             });
         }
 
         function initTilt() {
-            document.querySelectorAll('.card').forEach(card => {
+            document.querySelectorAll('.card, .stat-card').forEach(card => {
                 card.addEventListener('mousemove', (e) => {
                     const rect = card.getBoundingClientRect();
                     const x = e.clientX - rect.left;
                     const y = e.clientY - rect.top;
-                    const xPct = (x / rect.width - 0.5) * 20;
-                    const yPct = (y / rect.height - 0.5) * -20;
-                    card.style.transform = `rotateY(${xPct}deg) rotateX(${yPct}deg)`;
+
+                    // Set CSS variables for the spotlight effect
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+
+                    const xPct = (x / rect.width - 0.5) * 15;
+                    const yPct = (y / rect.height - 0.5) * -15;
+                    card.style.transform = `perspective(1000px) rotateY(${xPct}deg) rotateX(${yPct}deg) scale3d(1.02, 1.02, 1.02)`;
                 });
+
                 card.addEventListener('mouseleave', () => {
-                    card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+                    card.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)`;
                 });
             });
         }
@@ -945,19 +1351,24 @@
         searchInput.addEventListener('input', (e) => {
             const val = e.target.value.toLowerCase();
             selectedSuggestionIndex = -1;
-            if (!val) { suggestionsContainer.style.display = 'none'; return; }
+            if (!val) {
+                suggestionsContainer.style.opacity = '0';
+                setTimeout(() => { suggestionsContainer.style.display = 'none'; }, 200);
+                return;
+            }
 
-            const matches = foods.filter(f => f.name.toLowerCase().includes(val));
+            const matches = foods.filter(f => f.name.toLowerCase().includes(val)).slice(0, 5);
             if (matches.length > 0) {
                 suggestionsContainer.innerHTML = '';
                 matches.forEach((match) => {
                     const div = document.createElement('div');
                     div.className = 'suggestion-item';
-                    div.textContent = match.name;
+                    div.innerHTML = `<span>${match.name}</span>`;
                     div.onclick = () => showFood(match);
                     suggestionsContainer.appendChild(div);
                 });
                 suggestionsContainer.style.display = 'block';
+                suggestionsContainer.style.opacity = '1';
             } else { suggestionsContainer.style.display = 'none'; }
         });
 
