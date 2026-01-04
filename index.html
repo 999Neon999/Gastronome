@@ -568,6 +568,70 @@
             text-transform: uppercase;
         }
 
+        .oav-card {
+            background: linear-gradient(145deg, rgba(20, 25, 35, 0.8), rgba(10, 15, 20, 0.9));
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .oav-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-gradient);
+            opacity: 0.8;
+        }
+
+        .oav-value-display {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 20px var(--accent-glow);
+            line-height: 1;
+        }
+
+        .oav-label-small {
+            font-size: 0.7rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 0.15rem;
+            font-weight: 700;
+        }
+
+        .oav-description {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .oav-potency-container {
+            margin-top: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            height: 12px;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #oav-potency-fill {
+            height: 100%;
+            background: var(--accent-gradient);
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
         @media (max-width: 1100px) {
 
             .details-grid,
@@ -717,6 +781,17 @@
                     <h3>Scientific Alternates</h3>
                     <ul id="val-alternatives"></ul>
                 </div>
+                <div class="oav-card">
+                    <div class="oav-label-small">Aroma Potency</div>
+                    <div id="val-primary-oav" class="oav-value-display">0</div>
+                    <div class="oav-potency-container">
+                        <div id="oav-potency-fill"></div>
+                    </div>
+                    <div class="oav-description">
+                        Odor Activity Value (OAV) measures concentration relative to the odor threshold.
+                        <strong>High values (>100)</strong> indicate extreme scent contribution.
+                    </div>
+                </div>
             </div>
         </main>
     </div>
@@ -747,6 +822,7 @@
                     { "name": "Yerba Mate", "oav": 22 },
                     { "name": "Matcha", "oav": 25 }
                 ],
+                "primaryOav": 285,
                 "moleculeId": "2519", "moleculeName": "Caffeine", "category": "bitter"
             },
             {
@@ -771,6 +847,7 @@
                     { "name": "Milk Chocolate", "oav": 12 },
                     { "name": "Cocoa Nibs", "oav": 35 }
                 ],
+                "primaryOav": 140,
                 "moleculeId": "5429", "moleculeName": "Theobromine", "category": "sweet"
             },
             {
@@ -795,6 +872,7 @@
                     { "name": "Tamarind", "oav": 22 },
                     { "name": "Tomatillo", "oav": 8 }
                 ],
+                "primaryOav": 65,
                 "moleculeId": "5280435", "moleculeName": "Lycopene", "category": "umami"
             },
             {
@@ -820,6 +898,7 @@
                     { "name": "Citric Acid powder", "oav": 5 },
                     { "name": "Yuzu", "oav": 60 }
                 ],
+                "primaryOav": 190,
                 "moleculeId": "311", "moleculeName": "Citric Acid", "category": "sour"
             },
             {
@@ -845,6 +924,7 @@
                     { "name": "Matcha", "oav": 55 },
                     { "name": "Tulsi", "oav": 30 }
                 ],
+                "primaryOav": 110,
                 "moleculeId": "65064", "moleculeName": "EGCG", "category": "aromatic"
             },
             {
@@ -869,6 +949,7 @@
                     { "name": "Agave Nectar", "oav": 18 },
                     { "name": "Date Syrup", "oav": 25 }
                 ],
+                "primaryOav": 95,
                 "moleculeId": "5988", "moleculeName": "Fructose", "category": "sweet"
             },
             {
@@ -894,6 +975,7 @@
                     { "name": "Asafoetida", "oav": 100 },
                     { "name": "Chives", "oav": 12 }
                 ],
+                "primaryOav": 350,
                 "moleculeId": "65036", "moleculeName": "Allicin", "category": "aromatic"
             },
             {
@@ -918,6 +1000,7 @@
                     { "name": "Pickled Radish", "oav": 15 },
                     { "name": "Kombucha", "oav": 12 }
                 ],
+                "primaryOav": 125,
                 "moleculeId": "1546651", "moleculeName": "Lactic Acid", "category": "sour"
             },
             {
@@ -942,6 +1025,7 @@
                     { "name": "Rye Bread", "oav": 18 },
                     { "name": "Focaccia", "oav": 14 }
                 ],
+                "primaryOav": 80,
                 "moleculeId": "176", "moleculeName": "Acetic Acid", "category": "sour"
             },
             {
@@ -966,6 +1050,7 @@
                     { "name": "Habanero", "oav": 250 },
                     { "name": "Red Chili Flakes", "oav": 40 }
                 ],
+                "primaryOav": 160,
                 "moleculeId": "1548943", "moleculeName": "Capsaicin", "category": "aromatic"
             },
             {
@@ -990,6 +1075,7 @@
                     { "name": "Mustard", "oav": 85 },
                     { "name": "Radish", "oav": 15 }
                 ],
+                "primaryOav": 450,
                 "moleculeId": "66308", "moleculeName": "Allyl isothiocyanate", "category": "aromatic"
             },
             {
@@ -1014,6 +1100,7 @@
                     { "name": "Roquefort", "oav": 110 },
                     { "name": "Stilton", "oav": 80 }
                 ],
+                "primaryOav": 210,
                 "moleculeId": "8051", "moleculeName": "2-Heptanone", "category": "umami"
             },
             {
@@ -1038,6 +1125,7 @@
                     { "name": "Turmeric", "oav": 15 },
                     { "name": "Cardamom", "oav": 55 }
                 ],
+                "primaryOav": 145,
                 "moleculeId": "442430", "moleculeName": "Gingerol", "category": "aromatic"
             },
             {
@@ -1062,6 +1150,7 @@
                     { "name": "Allspice", "oav": 25 },
                     { "name": "Cloves", "oav": 115 }
                 ],
+                "primaryOav": 175,
                 "moleculeId": "637511", "moleculeName": "Cinnamaldehyde", "category": "sweet"
             },
             {
@@ -1086,6 +1175,7 @@
                     { "name": "Appam", "oav": 12 },
                     { "name": "Rice Cakes", "oav": 5 }
                 ],
+                "primaryOav": 45,
                 "moleculeId": "1546651", "moleculeName": "Lactic Acid", "category": "sour"
             },
             {
@@ -1110,6 +1200,7 @@
                     { "name": "Blueberry", "oav": 18 },
                     { "name": "Cherry", "oav": 30 }
                 ],
+                "primaryOav": 135,
                 "moleculeId": "19451", "moleculeName": "Furaneol", "category": "aromatic"
             },
             {
@@ -1134,6 +1225,7 @@
                     { "name": "Pancake", "oav": 12 },
                     { "name": "Crepe", "oav": 10 }
                 ],
+                "primaryOav": 75,
                 "moleculeId": "176", "moleculeName": "Acetic Acid", "category": "sour"
             },
             {
@@ -1158,6 +1250,7 @@
                     { "name": "Naan", "oav": 18 },
                     { "name": "Phulka", "oav": 8 }
                 ],
+                "primaryOav": 55,
                 "moleculeId": "445858", "moleculeName": "Ferulic Acid", "category": "aromatic"
             },
             {
@@ -1182,6 +1275,7 @@
                     { "name": "Red Cabbage", "oav": 12 },
                     { "name": "Spinach", "oav": 6 }
                 ],
+                "primaryOav": 40,
                 "moleculeId": "29746", "moleculeName": "Geosmin", "category": "sweet"
             }
         ];
@@ -1238,6 +1332,17 @@
                 renderList(valPairings, food.pairings);
                 renderList(valAlternatives, food.alternatives);
                 renderNutrients(valNutrients, food.nutrients);
+
+                // Update OAV Card
+                const primaryOavEl = document.getElementById('val-primary-oav');
+                const oavFill = document.getElementById('oav-potency-fill');
+                primaryOavEl.textContent = food.primaryOav;
+
+                // Animation for OAV potency bar
+                setTimeout(() => {
+                    const normalizedOav = Math.min((food.primaryOav / 500) * 100, 100);
+                    oavFill.style.width = normalizedOav + '%';
+                }, 100);
 
                 // Delay meter animations for visual effect
                 setTimeout(() => {
@@ -1296,17 +1401,15 @@
             container.innerHTML = '';
             items.forEach((item, index) => {
                 const li = document.createElement('li');
-                li.style.position = 'relative';
-                li.style.marginBottom = '0.75rem';
                 li.style.display = 'flex';
                 li.style.alignItems = 'center';
-                li.style.gap = '0.5rem';
+                li.style.justifyContent = 'space-between';
+                li.style.marginBottom = '0.75rem';
 
                 if (typeof item === 'object' && item.oav) {
-                    li.innerHTML = `<span style="color: var(--text-secondary);">${item.name}</span><span class="oav-box">OAV ${item.oav}</span>`;
+                    li.innerHTML = `<span>${item.name}</span><span class="oav-box">OAV ${item.oav}</span>`;
                 } else {
                     li.textContent = item;
-                    li.style.color = 'var(--text-secondary)';
                 }
 
                 // Add staggered animation
